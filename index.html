@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <title>Khalid Belaatik</title>
+
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        #cesiumContainer {
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer"></div>
+
+    <script>
+        // Set your Cesium Ion default access token
+        // You can get a free token by signing up at https://cesium.com/ion/
+        Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2MmM3NTBiOS04YjkwLTRhMjUtOTJhZC1kMTkyNzkzMzM4NmIiLCJpZCI6MzI3ODA2LCJpYXQiOjE3NTQwNTA5OTZ9.24eC897CcZ49PLwgkykwQd-cBa-N71kUaBhNOI3KfYI'; // Replace with your actual token
+
+        // Initialize the Cesium Viewer in the HTML element with the 'cesiumContainer' ID.
+        const viewer = new Cesium.Viewer('cesiumContainer', {
+            // Optional: Disable some default widgets for a cleaner look
+            animation: false,
+            baseLayerPicker: false,
+            fullscreenButton: false,
+            geocoder: false,
+            homeButton: false,
+            infoBox: false,
+            sceneModePicker: false,
+            selectionIndicator: false,
+            timeline: false,
+            navigationHelpButton: false,
+            navigationInstructionsInitiallyVisible: false,
+            
+            // Add world terrain for 3D globe effect
+            //terrainProvider: Cesium.createWorldTerrain() 
+        });
+
+        // Optional: Fly the camera to a specific location (e.g., London)
+        viewer.camera.flyTo({
+            destination: Cesium.Cartesian3.fromDegrees(-5,34, 500000.0), // Longitude, Latitude, Height in meters
+            orientation: {
+                heading: Cesium.Math.toRadians(0.0),
+                pitch: Cesium.Math.toRadians(-30.0),
+                roll: Cesium.Math.toRadians(0.0)
+            },
+            duration: 3 // Fly duration in seconds
+        });
+
+        // You can add more features here, e.g., 3D Tiles, KML, GeoJSON, etc.
+        // Example: Add a 3D Tileset (requires a Cesium Ion token or a publicly available tileset URL)
+    
+        const tileset = viewer.scene.primitives.add(new Cesium.Cesium3DTileset({
+            url: Cesium.IonResource.fromAssetId(2275207) // Replace with your asset ID from Cesium Ion
+        }));
+
+        tileset.readyPromise.then(function(tileset) {
+            viewer.zoomTo(tileset, new Cesium.HeadingPitchRange(0.0, -0.5, tileset.boundingSphere.radius * 2.0));
+        }).otherwise(function(error) {
+            console.error(error);
+        });
+
+    </script>
+</body>
+</html>
